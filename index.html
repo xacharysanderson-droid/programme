@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+<meta name="theme-color" content="#7c5ce7" />
+<title>Your 12-Week Programme</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #faf7ff;
+    --card: #ffffff;
+    --ink: #1f1b35;
+    --ink-soft: #5b5572;
+    --muted: #8a839c;
+    --line: #ece8f5;
+    --brand: #7c5ce7;
+    --brand-soft: #efeaff;
+    --accent: #ff8aae;
+    --green: #2fb37a;
+    --green-soft: #e2f6ed;
+    --amber: #d99100;
+    --amber-soft: #fff4d6;
+    --red: #d8556a;
+    --red-soft: #ffe5ea;
+    --shadow: 0 4px 14px rgba(60, 35, 130, 0.06);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  header.app-header {
+    padding: 18px 20px 12px;
+    background: linear-gradient(135deg, #7c5ce7 0%, #a78bff 60%, #ff9bbd 100%);
+    color: #fff;
+    box-shadow: var(--shadow);
+  }
+  header.app-header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  header.app-header .sub {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-top: 2px;
+  }
+  nav.tabs {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs ul {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+    padding: 8px 12px;
+    list-style: none;
+    white-space: nowrap;
+  }
+  nav.tabs button {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.15s all;
+  }
+  nav.tabs button:hover { background: var(--brand-soft); color: var(--brand); }
+  nav.tabs button.active {
+    background: var(--brand);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(124, 92, 231, 0.3);
+  }
+
+  main { padding: 16px 16px 80px; max-width: 880px; margin: 0 auto; }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--line);
+  }
+  .card h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .card h3 { font-size: 0.95rem; margin: 14px 0 6px; color: var(--ink-soft); }
+  .muted { color: var(--muted); font-size: 0.85rem; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .grid-3 { grid-template-columns: 1fr 1fr; } }
+
+  .stat {
+    background: var(--brand-soft);
+    border-radius: 12px;
+    padding: 10px 12px;
+  }
+  .stat .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--ink-soft); }
+  .stat .value { font-size: 1.3rem; font-weight: 700; margin-top: 2px; color: var(--brand); }
+  .stat .sub { font-size: 0.75rem; color: var(--ink-soft); margin-top: 2px; }
+
+  label { display: block; font-size: 0.85rem; font-weight: 500; margin-bottom: 4px; color: var(--ink-soft); }
+  input[type="number"], input[type="text"], input[type="date"], textarea, select {
+    width: 100%;
+    padding: 9px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fcfaff;
+    font-size: 0.95rem;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 60px; }
+  input:focus, textarea:focus, select:focus { outline: 2px solid var(--brand); border-color: var(--brand); }
+
+  .field { margin-bottom: 10px; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .field-row.r3 { grid-template-columns: 1fr 1fr; } }
+  .field-row.r3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  button.primary {
+    background: var(--brand);
+    color: white;
+    border: 0;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(124, 92, 231, 0.25);
+  }
+  button.ghost {
+    background: transparent;
+    color: var(--brand);
+    border: 1px solid var(--brand);
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button.danger {
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid #f5cbd2;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  button + button { margin-left: 6px; }
+
+  .toggle-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #f3f1fa;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .pill.active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+  .week-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .motivation {
+    background: linear-gradient(135deg, #fff4d6, #ffe5ea);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+    color: var(--ink);
+    border: 1px solid #f6e6d0;
+  }
+
+  .traffic { padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; display: inline-block; }
+  .traffic.green { background: var(--green-soft); color: var(--green); }
+  .traffic.amber { background: var(--amber-soft); color: var(--amber); }
+  .traffic.red { background: var(--red-soft); color: var(--red); }
+
+  table.workout {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  table.workout th, table.workout td {
+    text-align: left;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.workout th { color: var(--muted); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.3px; }
+  table.workout input { padding: 6px 8px; font-size: 0.85rem; border-radius: 8px; }
+  table.workout td input { width: 100%; }
+
+  details.exercise { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; background: #fcfaff; }
+  details.exercise summary { font-weight: 600; cursor: pointer; color: var(--ink); }
+  details.exercise[open] { background: #fff; }
+
+  .chart-wrap { position: relative; height: 220px; margin-top: 8px; }
+  @media (min-width: 700px) { .chart-wrap { height: 260px; } }
+
+  .week-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    background: #fcfaff;
+  }
+  .week-card.current { border-color: var(--brand); background: var(--brand-soft); }
+  .week-card h4 { margin: 0 0 4px; font-size: 0.95rem; }
+  .week-card .small { font-size: 0.8rem; color: var(--ink-soft); }
+
+  .session-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--line);
+    font-size: 0.9rem;
+  }
+  .session-row:last-child { border-bottom: 0; }
+  .session-row .day { color: var(--brand); font-weight: 600; }
+
+  .review-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 0.9rem; }
+  .review-row span:first-child { color: var(--ink-soft); }
+
+  .setup-overlay {
+    position: fixed; inset: 0;
+    background: rgba(31,27,53,0.5);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    z-index: 50;
+  }
+  .setup-overlay .card { max-width: 420px; width: 100%; margin: 0; }
+  .hidden { display: none !important; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.78rem;
+    padding: 12px 8px 0;
+  }
+  @media print {
+    nav.tabs, .no-print { display: none !important; }
+    section.tab { display: block !important; page-break-after: always; }
+    .card { box-shadow: none; border: 1px solid #ddd; }
+    header.app-header { background: #7c5ce7; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <h1>Your 12-Week Programme</h1>
+  <div class="sub" id="headerSub">A kind, steady plan you can stick to.</div>
+  <span class="week-pill" id="weekPill">Week — of 12</span>
+</header>
+
+<nav class="tabs no-print">
+  <ul>
+    <li><button class="tab-btn active" data-tab="dashboard">Dashboard</button></li>
+    <li><button class="tab-btn" data-tab="checkin">Daily check-in</button></li>
+    <li><button class="tab-btn" data-tab="macros">Macros</button></li>
+    <li><button class="tab-btn" data-tab="training">Training plan</button></li>
+    <li><button class="tab-btn" data-tab="workouts">Workout logs</button></li>
+    <li><button class="tab-btn" data-tab="charts">Charts</button></li>
+    <li><button class="tab-btn" data-tab="reviews">Reviews</button></li>
+    <li><button class="tab-btn" data-tab="settings">Export & settings</button></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ====== DASHBOARD ====== -->
+<section id="dashboard" class="tab active">
+  <div class="card">
+    <h2>Today at a glance</h2>
+    <div class="muted" id="todayDate"></div>
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="stat"><div class="label">Current week</div><div class="value" id="statWeek">—</div><div class="sub" id="statWeekPhase">—</div></div>
+      <div class="stat"><div class="label">Today's weight</div><div class="value" id="statWeight">—</div><div class="sub">kg</div></div>
+      <div class="stat"><div class="label">7-day avg</div><div class="value" id="statAvg">—</div><div class="sub">kg</div></div>
+      <div class="stat"><div class="label">Start → now</div><div class="value" id="statDelta">—</div><div class="sub" id="statDeltaSub">kg change</div></div>
+      <div class="stat"><div class="label">Adherence (2w)</div><div class="value" id="statAdherence">—</div><div class="sub">cals + protein</div></div>
+      <div class="stat"><div class="label">Avg sleep (2w)</div><div class="value" id="statSleep">—</div><div class="sub">/10</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Strength summary</h2>
+    <div id="strengthSummary" class="muted">Log a few workouts to see your top working sets here.</div>
+  </div>
+
+  <div class="card">
+    <h2>Running summary</h2>
+    <div id="runningSummary" class="muted">Add running notes in your daily check-in to see your weekly volume.</div>
+  </div>
+
+  <div class="card">
+    <h2>Mood, energy, sleep</h2>
+    <div class="grid-3" id="wellbeingStats">
+      <div class="stat"><div class="label">Mood</div><div class="value" id="moodAvg">—</div><div class="sub">/10 (14d)</div></div>
+      <div class="stat"><div class="label">Energy</div><div class="value" id="energyAvg">—</div><div class="sub">/10 (14d)</div></div>
+      <div class="stat"><div class="label">Confidence</div><div class="value" id="confAvg">—</div><div class="sub">/10 (14d)</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>A note for you</h2>
+    <div class="motivation" id="motivation">Welcome — set your starting details to get going.</div>
+  </div>
+</section>
+
+<!-- ====== DAILY CHECK-IN ====== -->
+<section id="checkin" class="tab">
+  <div class="card">
+    <h2>Daily check-in</h2>
+    <div class="muted">Small consistent inputs &gt; perfect ones. You're doing great just by showing up.</div>
+    <div class="field" style="margin-top: 10px;">
+      <label for="ciDate">Date</label>
+      <input type="date" id="ciDate" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="ciWeight">Body weight (kg)</label>
+        <input type="number" step="0.1" id="ciWeight" placeholder="e.g. 60.4" />
+      </div>
+      <div class="field">
+        <label for="ciSteps">Steps</label>
+        <input type="number" id="ciSteps" placeholder="e.g. 8200" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Calories hit today?</label>
+      <div class="toggle-row" data-toggle="ciCals">
+        <div class="pill" data-val="yes">Yes</div>
+        <div class="pill" data-val="no">No</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Protein hit today?</label>
+      <div class="toggle-row" data-toggle="ciProtein">
+        <div class="pill" data-val="yes">Yes</div>
+        <div class="pill" data-val="no">No</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="ciTraining">Training completed</label>
+      <select id="ciTraining">
+        <option value="">— select —</option>
+        <option>Easy run</option>
+        <option>Weights A</option>
+        <option>Rest / walk</option>
+        <option>Intervals / tempo</option>
+        <option>Weights B</option>
+        <option>Long easy run</option>
+        <option>Mobility / rest</option>
+        <option>Skipped</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field-row r3">
+      <div class="field"><label>Sleep /10</label><input type="number" min="0" max="10" id="ciSleep" /></div>
+      <div class="field"><label>Energy /10</label><input type="number" min="0" max="10" id="ciEnergy" /></div>
+      <div class="field"><label>Mood /10</label><input type="number" min="0" max="10" id="ciMood" /></div>
+    </div>
+    <div class="field-row r3">
+      <div class="field"><label>Hunger /10</label><input type="number" min="0" max="10" id="ciHunger" /></div>
+      <div class="field"><label>Confidence /10</label><input type="number" min="0" max="10" id="ciConfidence" /></div>
+      <div class="field"><label>Motivation /10</label><input type="number" min="0" max="10" id="ciMotivation" /></div>
+    </div>
+
+    <div class="field">
+      <label for="ciWin">One win of the day</label>
+      <input type="text" id="ciWin" placeholder="e.g. Took the stairs, hit my protein, ran without stopping" />
+    </div>
+    <div class="field">
+      <label for="ciNotes">Notes (e.g. run distance/time, period, anything off)</label>
+      <textarea id="ciNotes" placeholder="e.g. 5km easy in 32:10, felt good"></textarea>
+    </div>
+
+    <button class="primary" id="saveCheckin">Save check-in</button>
+    <button class="ghost" id="todayBtn">Jump to today</button>
+    <div class="muted" id="ciStatus" style="margin-top: 8px;"></div>
+  </div>
+</section>
+
+<!-- ====== MACROS ====== -->
+<section id="macros" class="tab">
+  <div class="card">
+    <h2>Your current macro plan</h2>
+    <div class="muted">These update as you progress through your fortnightly reviews. Adjustments are gentle by design — no crash dieting.</div>
+    <div class="grid-3" style="margin-top: 10px;">
+      <div class="stat"><div class="label">Calories</div><div class="value" id="mCal">—</div><div class="sub">kcal/day</div></div>
+      <div class="stat"><div class="label">Protein</div><div class="value" id="mP">—</div><div class="sub">g/day</div></div>
+      <div class="stat"><div class="label">Carbs</div><div class="value" id="mC">—</div><div class="sub">g/day</div></div>
+      <div class="stat"><div class="label">Fat</div><div class="value" id="mF">—</div><div class="sub">g/day</div></div>
+      <div class="stat"><div class="label">Daily step target</div><div class="value" id="mSteps">8,000</div><div class="sub">steps</div></div>
+      <div class="stat"><div class="label">Last updated</div><div class="value" id="mUpdated" style="font-size:1rem;">—</div><div class="sub">via review</div></div>
+    </div>
+
+    <h3>Edit current targets</h3>
+    <div class="field-row r3">
+      <div class="field"><label>Calories</label><input type="number" id="editCal" /></div>
+      <div class="field"><label>Protein (g)</label><input type="number" id="editP" /></div>
+      <div class="field"><label>Carbs (g)</label><input type="number" id="editC" /></div>
+    </div>
+    <div class="field-row r3">
+      <div class="field"><label>Fat (g)</label><input type="number" id="editF" /></div>
+      <div class="field"><label>Steps</label><input type="number" id="editSteps" /></div>
+      <div class="field"><label>&nbsp;</label><button class="primary" id="saveMacros">Save macros</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Adjustment rules (kind & evidence-led)</h2>
+    <ul style="padding-left: 18px; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.6;">
+      <li><strong>If 7-day weight drops &gt; 0.75 kg/week AND energy is low</strong> → add 100–150 kcal (usually carbs).</li>
+      <li><strong>If weight is flat for 2 weeks AND adherence ≥ 80%</strong> → reduce 100 kcal <em>or</em> add 1,500–2,000 daily steps. Pick one, not both.</li>
+      <li><strong>If hunger is high 5+ days/week</strong> → bump protein and/or fibre, or add 100 kcal.</li>
+      <li><strong>Never crash diet.</strong> Floor calories ~1,500. Recovery weeks exist for a reason.</li>
+      <li><strong>Hydration & sleep first.</strong> Most "plateaus" lift with sleep, water, and a calmer week.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ====== TRAINING PLAN ====== -->
+<section id="training" class="tab">
+  <div class="card">
+    <h2>Weekly structure</h2>
+    <div class="muted">Same shape every week. Volume and intensity nudge up gently.</div>
+    <div style="margin-top: 8px;">
+      <div class="session-row"><span class="day">Mon</span><span>Easy run (zone 2, nose-breathing pace)</span></div>
+      <div class="session-row"><span class="day">Tue</span><span>Full-body weights A</span></div>
+      <div class="session-row"><span class="day">Wed</span><span>Rest or 30–45 min walk</span></div>
+      <div class="session-row"><span class="day">Thu</span><span>Intervals or tempo run</span></div>
+      <div class="session-row"><span class="day">Fri</span><span>Full-body weights B</span></div>
+      <div class="session-row"><span class="day">Sat</span><span>Longer easy run</span></div>
+      <div class="session-row"><span class="day">Sun</span><span>Rest / mobility / yoga</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>12-week progression</h2>
+    <div id="weekList"></div>
+  </div>
+</section>
+
+<!-- ====== WORKOUT LOGS ====== -->
+<section id="workouts" class="tab">
+  <div class="card">
+    <h2>Workout log</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="wlWeek">Week</label>
+        <select id="wlWeek"></select>
+      </div>
+      <div class="field">
+        <label for="wlSession">Session</label>
+        <select id="wlSession">
+          <option value="A">Weights A</option>
+          <option value="B">Weights B</option>
+        </select>
+      </div>
+    </div>
+    <div id="workoutContainer"></div>
+    <button class="primary" id="saveWorkout" style="margin-top: 8px;">Save workout</button>
+    <div class="muted" id="wlStatus" style="margin-top: 6px;"></div>
+  </div>
+</section>
+
+<!-- ====== CHARTS ====== -->
+<section id="charts" class="tab">
+  <div class="card"><h2>Daily body weight</h2><div class="chart-wrap"><canvas id="chartWeight"></canvas></div></div>
+  <div class="card"><h2>7-day average body weight</h2><div class="chart-wrap"><canvas id="chartAvg"></canvas></div></div>
+  <div class="card"><h2>Strength progress by exercise</h2><div class="chart-wrap"><canvas id="chartStrength"></canvas></div></div>
+  <div class="card"><h2>Running (distance from notes)</h2><div class="chart-wrap"><canvas id="chartRunning"></canvas></div><div class="muted" style="margin-top: 6px;">Tip: add e.g. "5km" or "3.2 km" in your notes on run days — it'll be picked up automatically.</div></div>
+  <div class="card"><h2>Sleep, mood, energy, confidence</h2><div class="chart-wrap"><canvas id="chartWellbeing"></canvas></div></div>
+  <div class="card"><h2>Weekly adherence (calories + protein hits)</h2><div class="chart-wrap"><canvas id="chartAdherence"></canvas></div></div>
+</section>
+
+<!-- ====== REVIEWS ====== -->
+<section id="reviews" class="tab">
+  <div class="card">
+    <h2>Fortnightly reviews</h2>
+    <div class="muted">Automatically generated at the end of weeks 2, 4, 6, 8, 10, and 12. Traffic-light shows whether to hold, tweak, or rest.</div>
+    <div id="reviewList" style="margin-top: 10px;"></div>
+  </div>
+</section>
+
+<!-- ====== SETTINGS / EXPORT ====== -->
+<section id="settings" class="tab">
+  <div class="card">
+    <h2>Your starting details</h2>
+    <div class="field-row">
+      <div class="field"><label>Programme start date</label><input type="date" id="setStart" /></div>
+      <div class="field"><label>Starting weight (kg)</label><input type="number" step="0.1" id="setStartWeight" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Height (cm)</label><input type="number" id="setHeight" /></div>
+      <div class="field"><label>Age</label><input type="number" id="setAge" /></div>
+    </div>
+    <button class="primary" id="saveSetup">Save</button>
+  </div>
+
+  <div class="card">
+    <h2>Export & data</h2>
+    <p class="muted">All your data lives in your browser only (localStorage). Export regularly if you'd like a backup.</p>
+    <button class="ghost" id="exportCSV">Export data as CSV</button>
+    <button class="ghost" id="printPDF">Print / save as PDF</button>
+    <button class="danger" id="resetData">Reset all data</button>
+  </div>
+
+  <div class="card">
+    <h2>How to publish this as a URL</h2>
+    <p class="muted" style="line-height: 1.6;">
+      <strong>Option 1 — GitHub Pages (free, ~5 min):</strong><br>
+      1. Make a free account at github.com.<br>
+      2. Click <em>New repository</em>, name it e.g. <code>my-programme</code>, tick <em>Add a README</em>, click create.<br>
+      3. Click <em>Add file → Upload files</em>, drag in this <code>index.html</code>, commit.<br>
+      4. Go to <em>Settings → Pages</em>. Under "Source", pick the <code>main</code> branch and the <code>/ (root)</code> folder, save.<br>
+      5. After ~1 minute your URL appears at the top of that page: <code>https://yourname.github.io/my-programme/</code>. Bookmark it.
+    </p>
+    <p class="muted" style="line-height: 1.6;">
+      <strong>Option 2 — Netlify Drop (no account needed for a quick try):</strong><br>
+      1. Go to <a href="https://app.netlify.com/drop" target="_blank">app.netlify.com/drop</a>.<br>
+      2. Drag the folder containing <code>index.html</code> onto the page.<br>
+      3. You'll get a live URL instantly. Sign up if you want to keep it permanent and get a custom name.
+    </p>
+    <p class="muted">Note: your check-ins live in each browser's localStorage. The same URL on a different device starts fresh — use Export CSV to move data between devices.</p>
+  </div>
+</section>
+
+<div class="footer-note no-print">Built with care. Small wins, every day.</div>
+</main>
+
+<!-- ====== Setup overlay (first run) ====== -->
+<div class="setup-overlay hidden" id="setupOverlay">
+  <div class="card">
+    <h2>Welcome 💜</h2>
+    <p class="muted">Set a few details so your programme can talk to you properly. You can change these anytime under Settings.</p>
+    <div class="field-row">
+      <div class="field"><label>Start date</label><input type="date" id="initStart" /></div>
+      <div class="field"><label>Starting weight (kg)</label><input type="number" step="0.1" id="initWeight" value="61" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Height (cm)</label><input type="number" id="initHeight" value="152" /></div>
+      <div class="field"><label>Age</label><input type="number" id="initAge" value="26" /></div>
+    </div>
+    <button class="primary" id="initSave">Let's go</button>
+  </div>
+</div>
+
+<script>
+// ============================================================
+//  State
+// ============================================================
+const STORAGE_KEY = "programme12wk_v1";
+
+const DEFAULT_MACROS = { kcal: 1700, p: 115, c: 175, f: 55, steps: 8000 };
+
+const WEEK_PHASES = {
+  1: { phase: "Weeks 1–2 · Baseline & confidence",
+       running: "Easy run 25–30 min · Tempo/intervals 20 min total · Long run 35–40 min",
+       weights: "2 × 8–10 reps · RPE 6–7 · learn the movement, feel strong, don't grind",
+       focus: "Show up. Form first. Notice how each session feels." },
+  2: { phase: "Weeks 1–2 · Baseline & confidence",
+       running: "Easy run 30 min · Intervals 4 × 1 min faster · Long run 40 min",
+       weights: "2 × 8–10 reps · RPE 6–7",
+       focus: "Build the rhythm. Sleep 7+ hours. Hit protein 5/7 days." },
+  3: { phase: "Weeks 3–4 · Add a little volume",
+       running: "Easy 30–35 min · Tempo 12 min · Long run 45 min",
+       weights: "3 × 8 reps · RPE 7",
+       focus: "Add one set on each lift. Stay in zone 2 on easy runs." },
+  4: { phase: "Weeks 3–4 · Add a little volume",
+       running: "Easy 35 min · Intervals 5 × 1 min · Long run 50 min",
+       weights: "3 × 8 reps · RPE 7",
+       focus: "Notice strength creeping up. Track lifts every session." },
+  5: { phase: "Weeks 5–6 · Build strength & consistency",
+       running: "Easy 35–40 min · Tempo 15 min · Long run 50–55 min",
+       weights: "3 × 6–8 reps · RPE 7–8 · add small weight where reps felt easy",
+       focus: "Trust the plan. Steady wins. Recovery is part of training." },
+  6: { phase: "Weeks 5–6 · Build strength & consistency",
+       running: "Easy 40 min · Intervals 6 × 1 min · Long run 55 min",
+       weights: "3 × 6–8 reps · RPE 7–8",
+       focus: "First fortnightly check-in soon — proud of you." },
+  7: { phase: "Weeks 7–8 · Slightly harder intervals",
+       running: "Easy 40 min · Intervals 5 × 90 sec faster / 90 sec jog · Long 60 min",
+       weights: "3 × 6 reps · RPE 8",
+       focus: "Quality over quantity. Warm up properly before intervals." },
+  8: { phase: "Weeks 7–8 · Slightly harder intervals",
+       running: "Easy 40 min · Tempo 18 min · Long 60–65 min",
+       weights: "3 × 6 reps · RPE 8",
+       focus: "Halfway through — review your wins so far." },
+  9: { phase: "Weeks 9–10 · Consolidate & improve",
+       running: "Easy 40–45 min · Intervals 6 × 90 sec · Long 65 min",
+       weights: "3 × 5–7 reps · RPE 8 · top set heavy-ish, then back off",
+       focus: "You're stronger than week 1. Photo evidence isn't the only kind." },
+  10: { phase: "Weeks 9–10 · Consolidate & improve",
+        running: "Easy 45 min · Tempo 20 min · Long 70 min",
+        weights: "3 × 5–7 reps · RPE 8",
+        focus: "If life is busy, hit the minimum: 2 weights + 2 runs is plenty." },
+  11: { phase: "Weeks 11–12 · Strongest sustainable version",
+        running: "Easy 45 min · Intervals 5 × 2 min · Long 70 min",
+        weights: "3 × 5 reps · RPE 8 · gentle PR attempt on one lift",
+        focus: "Sharp, not smashed. Aim for confidence, not exhaustion." },
+  12: { phase: "Weeks 11–12 · Strongest sustainable version",
+        running: "Easy 30–35 min · Tempo 12 min · Long 60 min (taper-ish)",
+        weights: "2 × 5 reps · RPE 7 · feel-good final week",
+        focus: "Celebrate. You built something. This is the new baseline." }
+};
+
+const EXERCISES = {
+  A: [
+    { name: "Leg press or squat", targetReps: "8–10" },
+    { name: "Romanian deadlift",   targetReps: "8–10" },
+    { name: "Lat pulldown",        targetReps: "8–10" },
+    { name: "Dumbbell chest press",targetReps: "8–10" },
+    { name: "Plank",               targetReps: "30–45s" }
+  ],
+  B: [
+    { name: "Hip thrust",     targetReps: "8–10" },
+    { name: "Split squat",    targetReps: "8 each side" },
+    { name: "Seated row",     targetReps: "8–10" },
+    { name: "Shoulder press", targetReps: "8–10" },
+    { name: "Dead bug",       targetReps: "8 each side" }
+  ]
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+let state = loadState() || {
+  setup: null, // { startDate, startWeight, height, age }
+  macros: { ...DEFAULT_MACROS, updated: null },
+  checkins: {},   // by ISO date "YYYY-MM-DD"
+  workouts: {},   // by key "w{n}-{A|B}"  -> { date, exercises: [{name, sets: [{targetReps, weight, reps, rpe}], notes}] }
+  reviews: {}     // by week number
+};
+if (!state.macros) state.macros = { ...DEFAULT_MACROS, updated: null };
+
+// ============================================================
+//  Helpers
+// ============================================================
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => document.querySelectorAll(sel);
+
+function todayISO() {
+  const d = new Date();
+  return d.toISOString().slice(0, 10);
+}
+function isoDaysBetween(a, b) {
+  return Math.floor((new Date(b) - new Date(a)) / 86400000);
+}
+function currentWeek() {
+  if (!state.setup?.startDate) return 1;
+  const diff = isoDaysBetween(state.setup.startDate, todayISO());
+  return Math.max(1, Math.min(12, Math.floor(diff / 7) + 1));
+}
+function fmtNum(n, digits = 1) {
+  if (n === null || n === undefined || isNaN(n)) return "—";
+  return Number(n).toFixed(digits);
+}
+function avg(arr) {
+  const vals = arr.filter(v => v !== undefined && v !== null && !isNaN(v));
+  if (!vals.length) return null;
+  return vals.reduce((s,v) => s + Number(v), 0) / vals.length;
+}
+function checkinDates() {
+  return Object.keys(state.checkins).sort();
+}
+function recentCheckins(days) {
+  const cutoff = new Date(); cutoff.setDate(cutoff.getDate() - days);
+  return checkinDates()
+    .filter(d => new Date(d) >= cutoff)
+    .map(d => ({ date: d, ...state.checkins[d] }));
+}
+function sevenDayAvg(uptoDate) {
+  const upto = new Date(uptoDate);
+  const vals = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(upto); d.setDate(d.getDate() - i);
+    const iso = d.toISOString().slice(0, 10);
+    if (state.checkins[iso]?.weight) vals.push(Number(state.checkins[iso].weight));
+  }
+  return avg(vals);
+}
+function parseRunKm(notes) {
+  if (!notes) return null;
+  const m = notes.match(/([\d.]+)\s*k(m)?/i);
+  return m ? parseFloat(m[1]) : null;
+}
+
+// ============================================================
+//  Tabs
+// ============================================================
+$$(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    $$(".tab-btn").forEach(b => b.classList.remove("active"));
+    $$("section.tab").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    $("#" + btn.dataset.tab).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (btn.dataset.tab === "charts") renderCharts();
+    if (btn.dataset.tab === "dashboard") renderDashboard();
+    if (btn.dataset.tab === "reviews") renderReviews();
+  });
+});
+
+// ============================================================
+//  Setup
+// ============================================================
+function showSetupIfNeeded() {
+  if (!state.setup) {
+    $("#initStart").value = todayISO();
+    $("#setupOverlay").classList.remove("hidden");
+  }
+}
+$("#initSave").addEventListener("click", () => {
+  state.setup = {
+    startDate: $("#initStart").value || todayISO(),
+    startWeight: parseFloat($("#initWeight").value) || 61,
+    height: parseFloat($("#initHeight").value) || 152,
+    age: parseInt($("#initAge").value) || 26
+  };
+  saveState();
+  $("#setupOverlay").classList.add("hidden");
+  renderAll();
+});
+
+$("#saveSetup").addEventListener("click", () => {
+  state.setup = state.setup || {};
+  state.setup.startDate = $("#setStart").value || state.setup.startDate;
+  state.setup.startWeight = parseFloat($("#setStartWeight").value) || state.setup.startWeight;
+  state.setup.height = parseFloat($("#setHeight").value) || state.setup.height;
+  state.setup.age = parseInt($("#setAge").value) || state.setup.age;
+  saveState();
+  renderAll();
+  $("#ciStatus").textContent = "";
+  flashStatus("#wlStatus", "Saved");
+});
+
+function fillSetupForm() {
+  if (!state.setup) return;
+  $("#setStart").value = state.setup.startDate;
+  $("#setStartWeight").value = state.setup.startWeight;
+  $("#setHeight").value = state.setup.height;
+  $("#setAge").value = state.setup.age;
+}
+
+// ============================================================
+//  Daily check-in
+// ============================================================
+const ciFields = ["weight","steps","training","sleep","energy","mood","hunger","confidence","motivation","win","notes"];
+function loadCheckin(date) {
+  const data = state.checkins[date] || {};
+  $("#ciWeight").value = data.weight ?? "";
+  $("#ciSteps").value = data.steps ?? "";
+  $("#ciTraining").value = data.training ?? "";
+  $("#ciSleep").value = data.sleep ?? "";
+  $("#ciEnergy").value = data.energy ?? "";
+  $("#ciMood").value = data.mood ?? "";
+  $("#ciHunger").value = data.hunger ?? "";
+  $("#ciConfidence").value = data.confidence ?? "";
+  $("#ciMotivation").value = data.motivation ?? "";
+  $("#ciWin").value = data.win ?? "";
+  $("#ciNotes").value = data.notes ?? "";
+  setToggle("ciCals", data.calsHit);
+  setToggle("ciProtein", data.proteinHit);
+}
+function setToggle(group, value) {
+  $$(`[data-toggle="${group}"] .pill`).forEach(p => {
+    p.classList.toggle("active", p.dataset.val === value);
+  });
+}
+function getToggle(group) {
+  const el = document.querySelector(`[data-toggle="${group}"] .pill.active`);
+  return el ? el.dataset.val : null;
+}
+$$(".toggle-row").forEach(row => {
+  row.addEventListener("click", e => {
+    if (!e.target.classList.contains("pill")) return;
+    row.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+    e.target.classList.add("active");
+  });
+});
+
+$("#ciDate").addEventListener("change", () => loadCheckin($("#ciDate").value));
+$("#todayBtn").addEventListener("click", () => { $("#ciDate").value = todayISO(); loadCheckin(todayISO()); });
+
+$("#saveCheckin").addEventListener("click", () => {
+  const date = $("#ciDate").value || todayISO();
+  state.checkins[date] = {
+    weight: numOrNull($("#ciWeight").value),
+    steps: numOrNull($("#ciSteps").value),
+    training: $("#ciTraining").value || null,
+    sleep: numOrNull($("#ciSleep").value),
+    energy: numOrNull($("#ciEnergy").value),
+    mood: numOrNull($("#ciMood").value),
+    hunger: numOrNull($("#ciHunger").value),
+    confidence: numOrNull($("#ciConfidence").value),
+    motivation: numOrNull($("#ciMotivation").value),
+    win: $("#ciWin").value || null,
+    notes: $("#ciNotes").value || null,
+    calsHit: getToggle("ciCals"),
+    proteinHit: getToggle("ciProtein")
+  };
+  saveState();
+  flashStatus("#ciStatus", `Saved for ${date}`);
+  renderDashboard();
+});
+
+function numOrNull(v) { return v === "" || v === null ? null : Number(v); }
+function flashStatus(sel, msg) {
+  const el = document.querySelector(sel);
+  el.textContent = msg;
+  el.style.color = "var(--green)";
+  setTimeout(() => { el.style.color = "var(--muted)"; el.textContent = msg + " ✓"; }, 200);
+  setTimeout(() => { el.textContent = ""; }, 2400);
+}
+
+// ============================================================
+//  Macros
+// ============================================================
+function renderMacros() {
+  const m = state.macros;
+  $("#mCal").textContent = m.kcal;
+  $("#mP").textContent = m.p;
+  $("#mC").textContent = m.c;
+  $("#mF").textContent = m.f;
+  $("#mSteps").textContent = (m.steps || 8000).toLocaleString();
+  $("#mUpdated").textContent = m.updated ? m.updated : "—";
+  $("#editCal").value = m.kcal;
+  $("#editP").value = m.p;
+  $("#editC").value = m.c;
+  $("#editF").value = m.f;
+  $("#editSteps").value = m.steps || 8000;
+}
+$("#saveMacros").addEventListener("click", () => {
+  state.macros = {
+    kcal: parseInt($("#editCal").value) || state.macros.kcal,
+    p: parseInt($("#editP").value) || state.macros.p,
+    c: parseInt($("#editC").value) || state.macros.c,
+    f: parseInt($("#editF").value) || state.macros.f,
+    steps: parseInt($("#editSteps").value) || state.macros.steps || 8000,
+    updated: todayISO()
+  };
+  saveState();
+  renderMacros();
+});
+
+// ============================================================
+//  Training plan
+// ============================================================
+function renderWeekList() {
+  const cw = currentWeek();
+  const html = Object.keys(WEEK_PHASES).map(w => {
+    const wk = WEEK_PHASES[w];
+    const cur = Number(w) === cw ? " current" : "";
+    return `
+      <div class="week-card${cur}">
+        <h4>Week ${w} — ${wk.phase}</h4>
+        <div class="small"><strong>Running:</strong> ${wk.running}</div>
+        <div class="small"><strong>Weights:</strong> ${wk.weights}</div>
+        <div class="small" style="margin-top:4px;color:var(--brand);"><strong>Focus:</strong> ${wk.focus}</div>
+      </div>`;
+  }).join("");
+  $("#weekList").innerHTML = html;
+}
+
+// ============================================================
+//  Workout logs
+// ============================================================
+function buildWorkoutSelect() {
+  const sel = $("#wlWeek");
+  sel.innerHTML = "";
+  for (let i = 1; i <= 12; i++) {
+    const opt = document.createElement("option");
+    opt.value = i; opt.textContent = `Week ${i}`;
+    if (i === currentWeek()) opt.selected = true;
+    sel.appendChild(opt);
+  }
+}
+function workoutKey() {
+  return `w${$("#wlWeek").value}-${$("#wlSession").value}`;
+}
+function renderWorkoutForm() {
+  const k = workoutKey();
+  const sessionType = $("#wlSession").value;
+  const exercises = EXERCISES[sessionType];
+  const saved = state.workouts[k] || { exercises: [] };
+  const container = $("#workoutContainer");
+  container.innerHTML = "";
+  exercises.forEach((ex, idx) => {
+    const savedEx = saved.exercises[idx] || { sets: [{},{},{}] };
+    const wrap = document.createElement("details");
+    wrap.className = "exercise";
+    wrap.open = idx === 0;
+    wrap.innerHTML = `
+      <summary>${ex.name} <span class="muted" style="font-weight:400;font-size:0.8rem;">· target ${ex.targetReps}</span></summary>
+      <table class="workout">
+        <thead><tr><th>Set</th><th>Weight</th><th>Reps</th><th>RPE /10</th></tr></thead>
+        <tbody>
+          ${[0,1,2].map(s => {
+            const setData = (savedEx.sets && savedEx.sets[s]) || {};
+            return `<tr>
+              <td><strong>${s+1}</strong></td>
+              <td><input type="number" step="0.5" data-ex="${idx}" data-set="${s}" data-field="weight" value="${setData.weight ?? ""}" placeholder="kg" /></td>
+              <td><input type="number" data-ex="${idx}" data-set="${s}" data-field="reps" value="${setData.reps ?? ""}" placeholder="reps" /></td>
+              <td><input type="number" min="0" max="10" data-ex="${idx}" data-set="${s}" data-field="rpe" value="${setData.rpe ?? ""}" placeholder="0-10" /></td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+      <div class="field" style="margin-top:6px;">
+        <label>Notes for ${ex.name}</label>
+        <input type="text" data-ex="${idx}" data-field="notes" value="${savedEx.notes ?? ""}" placeholder="form cue, how it felt..." />
+      </div>`;
+    container.appendChild(wrap);
+  });
+}
+$("#saveWorkout").addEventListener("click", () => {
+  const k = workoutKey();
+  const sessionType = $("#wlSession").value;
+  const exercises = EXERCISES[sessionType];
+  const data = { date: todayISO(), exercises: [] };
+  exercises.forEach((ex, idx) => {
+    const sets = [0,1,2].map(s => ({
+      targetReps: ex.targetReps,
+      weight: numOrNull(document.querySelector(`[data-ex="${idx}"][data-set="${s}"][data-field="weight"]`).value),
+      reps: numOrNull(document.querySelector(`[data-ex="${idx}"][data-set="${s}"][data-field="reps"]`).value),
+      rpe: numOrNull(document.querySelector(`[data-ex="${idx}"][data-set="${s}"][data-field="rpe"]`).value)
+    }));
+    const notes = document.querySelector(`[data-ex="${idx}"][data-field="notes"]`).value || "";
+    data.exercises.push({ name: ex.name, sets, notes });
+  });
+  state.workouts[k] = data;
+  saveState();
+  flashStatus("#wlStatus", `Saved ${k}`);
+  renderDashboard();
+});
+$("#wlWeek").addEventListener("change", renderWorkoutForm);
+$("#wlSession").addEventListener("change", renderWorkoutForm);
+
+// ============================================================
+//  Dashboard
+// ============================================================
+function renderDashboard() {
+  const cw = currentWeek();
+  $("#weekPill").textContent = `Week ${cw} of 12`;
+  $("#statWeek").textContent = cw;
+  $("#statWeekPhase").textContent = WEEK_PHASES[cw]?.phase.split("·")[1]?.trim() || "";
+  $("#todayDate").textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+
+  const todayCi = state.checkins[todayISO()];
+  $("#statWeight").textContent = todayCi?.weight ? fmtNum(todayCi.weight) : "—";
+
+  const avg7 = sevenDayAvg(todayISO());
+  $("#statAvg").textContent = avg7 ? fmtNum(avg7) : "—";
+
+  const startW = state.setup?.startWeight;
+  const latestW = mostRecentWeight();
+  if (startW && latestW) {
+    const delta = latestW - startW;
+    $("#statDelta").textContent = (delta >= 0 ? "+" : "") + fmtNum(delta);
+    $("#statDeltaSub").textContent = `from ${fmtNum(startW)} kg start`;
+  }
+
+  // Adherence (last 14 days)
+  const last14 = recentCheckins(14);
+  const total = last14.length * 2;
+  const hits = last14.reduce((s, d) => s + (d.calsHit === "yes" ? 1 : 0) + (d.proteinHit === "yes" ? 1 : 0), 0);
+  $("#statAdherence").textContent = total ? Math.round((hits/total)*100) + "%" : "—";
+
+  // Sleep / mood / energy / confidence
+  $("#statSleep").textContent = fmtNum(avg(last14.map(d => d.sleep)));
+  $("#moodAvg").textContent = fmtNum(avg(last14.map(d => d.mood)));
+  $("#energyAvg").textContent = fmtNum(avg(last14.map(d => d.energy)));
+  $("#confAvg").textContent = fmtNum(avg(last14.map(d => d.confidence)));
+
+  // Strength summary
+  const strengthRows = [];
+  ["A","B"].forEach(s => {
+    EXERCISES[s].forEach(ex => {
+      const history = [];
+      for (let w = 1; w <= 12; w++) {
+        const wk = state.workouts[`w${w}-${s}`];
+        if (!wk) continue;
+        const exData = wk.exercises.find(e => e.name === ex.name);
+        if (!exData) continue;
+        const topWeight = Math.max(...exData.sets.map(st => st.weight || 0));
+        if (topWeight > 0) history.push({ week: w, top: topWeight });
+      }
+      if (history.length) {
+        const first = history[0].top;
+        const last = history[history.length - 1].top;
+        strengthRows.push(`<div class="review-row"><span>${ex.name}</span><span><strong>${last}kg</strong> <span class="muted">(${last >= first ? "+" : ""}${(last-first).toFixed(1)}kg since wk ${history[0].week})</span></span></div>`);
+      }
+    });
+  });
+  $("#strengthSummary").innerHTML = strengthRows.length ? strengthRows.join("") : '<span class="muted">Log a few workouts to see your top working sets here.</span>';
+
+  // Running summary
+  const recent = recentCheckins(7);
+  const runs = recent.filter(d => /run|interval|tempo/i.test(d.training || ""));
+  const km = runs.map(r => parseRunKm(r.notes)).filter(Boolean);
+  const kmSum = km.reduce((s,v) => s+v, 0);
+  if (runs.length) {
+    $("#runningSummary").innerHTML = `
+      <div class="review-row"><span>Runs this week</span><span><strong>${runs.length}</strong></span></div>
+      ${kmSum > 0 ? `<div class="review-row"><span>Distance logged (from notes)</span><span><strong>${kmSum.toFixed(1)} km</strong></span></div>` : ""}
+      <div class="muted" style="margin-top:6px;">Tip: write e.g. "5km easy" in your notes to track distance automatically.</div>`;
+  } else {
+    $("#runningSummary").innerHTML = '<span class="muted">No runs in the last 7 days. Easy week — that\'s ok.</span>';
+  }
+
+  $("#motivation").innerHTML = motivationalMessage(cw, last14, avg7, startW, latestW);
+}
+
+function mostRecentWeight() {
+  const dates = checkinDates().reverse();
+  for (const d of dates) {
+    if (state.checkins[d]?.weight) return Number(state.checkins[d].weight);
+  }
+  return null;
+}
+
+function motivationalMessage(cw, last14, avg7, startW, latestW) {
+  const wins = last14.map(d => d.win).filter(Boolean).slice(-3);
+  const msgs = [];
+  if (cw === 1) msgs.push("Week 1. The whole point right now is just to begin. You don't need to be perfect — you need to be present.");
+  else if (cw <= 4) msgs.push(`You're ${cw} weeks in. The hardest part — starting — is already behind you.`);
+  else if (cw <= 8) msgs.push(`Week ${cw}. You're past the honeymoon and the doubt — this is where real change happens.`);
+  else msgs.push(`Week ${cw} of 12. Look how far you've come. The version of you in week 1 would be proud.`);
+
+  if (startW && latestW && latestW < startW) {
+    msgs.push(`Down ${(startW - latestW).toFixed(1)}kg from your start. Slow loss is loss that lasts.`);
+  } else if (startW && latestW && latestW >= startW) {
+    msgs.push("Weight isn't the only signal — check your strength, sleep, and mood. Those matter more than the scale.");
+  }
+
+  const sleepAvg = avg(last14.map(d => d.sleep));
+  if (sleepAvg !== null && sleepAvg < 6.5) msgs.push("Your sleep is running low. Tonight, try lights down 30 min earlier. Recovery is training.");
+
+  if (wins.length) msgs.push(`Recent wins: ${wins.map(w => `"${w}"`).join(" · ")}`);
+  return msgs.join("<br><br>");
+}
+
+// ============================================================
+//  Charts
+// ============================================================
+let chartRefs = {};
+function destroyCharts() {
+  Object.values(chartRefs).forEach(c => c && c.destroy());
+  chartRefs = {};
+}
+function chartOpts(extra = {}) {
+  return Object.assign({
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: true, labels: { boxWidth: 12, font: { size: 11 } } } },
+    scales: {
+      x: { grid: { display: false }, ticks: { maxRotation: 0, font: { size: 10 } } },
+      y: { grid: { color: "#f0ecf8" }, ticks: { font: { size: 10 } } }
+    }
+  }, extra);
+}
+function renderCharts() {
+  destroyCharts();
+  const dates = checkinDates();
+  const weights = dates.map(d => state.checkins[d].weight);
+  const sevens = dates.map(d => sevenDayAvg(d));
+
+  chartRefs.weight = new Chart($("#chartWeight"), {
+    type: "line",
+    data: { labels: dates, datasets: [{ label: "kg", data: weights, borderColor: "#7c5ce7", backgroundColor: "rgba(124,92,231,0.1)", fill: true, tension: 0.3, spanGaps: true }] },
+    options: chartOpts()
+  });
+  chartRefs.avg = new Chart($("#chartAvg"), {
+    type: "line",
+    data: { labels: dates, datasets: [{ label: "7-day avg kg", data: sevens, borderColor: "#ff8aae", backgroundColor: "rgba(255,138,174,0.12)", fill: true, tension: 0.4, spanGaps: true }] },
+    options: chartOpts()
+  });
+
+  // Strength chart: per-exercise top weight by week
+  const strengthDatasets = [];
+  const palette = ["#7c5ce7","#ff8aae","#2fb37a","#d99100","#3aa6f4","#9b6dff","#e36b8f","#1aa177","#b07a00","#2f86c8"];
+  let ci = 0;
+  ["A","B"].forEach(s => EXERCISES[s].forEach(ex => {
+    const data = [];
+    for (let w = 1; w <= 12; w++) {
+      const wk = state.workouts[`w${w}-${s}`];
+      if (!wk) { data.push(null); continue; }
+      const exData = wk.exercises.find(e => e.name === ex.name);
+      if (!exData) { data.push(null); continue; }
+      const top = Math.max(...exData.sets.map(st => st.weight || 0));
+      data.push(top > 0 ? top : null);
+    }
+    if (data.some(v => v !== null)) {
+      strengthDatasets.push({ label: ex.name, data, borderColor: palette[ci % palette.length], backgroundColor: palette[ci % palette.length] + "22", tension: 0.3, spanGaps: true });
+      ci++;
+    }
+  }));
+  chartRefs.strength = new Chart($("#chartStrength"), {
+    type: "line",
+    data: { labels: Array.from({length:12},(_,i)=>"W"+(i+1)), datasets: strengthDatasets },
+    options: chartOpts()
+  });
+
+  // Running chart
+  const runDates = dates.filter(d => /run|interval|tempo/i.test(state.checkins[d].training || ""));
+  const runKm = runDates.map(d => parseRunKm(state.checkins[d].notes));
+  chartRefs.running = new Chart($("#chartRunning"), {
+    type: "bar",
+    data: { labels: runDates, datasets: [{ label: "km", data: runKm, backgroundColor: "#7c5ce7" }] },
+    options: chartOpts()
+  });
+
+  // Wellbeing chart
+  chartRefs.wellbeing = new Chart($("#chartWellbeing"), {
+    type: "line",
+    data: { labels: dates, datasets: [
+      { label: "Sleep", data: dates.map(d => state.checkins[d].sleep), borderColor: "#7c5ce7", spanGaps: true, tension: 0.3 },
+      { label: "Mood", data: dates.map(d => state.checkins[d].mood), borderColor: "#ff8aae", spanGaps: true, tension: 0.3 },
+      { label: "Energy", data: dates.map(d => state.checkins[d].energy), borderColor: "#2fb37a", spanGaps: true, tension: 0.3 },
+      { label: "Confidence", data: dates.map(d => state.checkins[d].confidence), borderColor: "#d99100", spanGaps: true, tension: 0.3 }
+    ] },
+    options: chartOpts({ scales: { y: { min: 0, max: 10 }, x: { grid: { display: false } } } })
+  });
+
+  // Adherence by week (cals + protein hit ratio)
+  const adherenceLabels = [];
+  const adherenceData = [];
+  for (let w = 1; w <= 12; w++) {
+    if (!state.setup?.startDate) continue;
+    const start = new Date(state.setup.startDate);
+    const wStart = new Date(start); wStart.setDate(start.getDate() + (w-1)*7);
+    const wEnd = new Date(wStart); wEnd.setDate(wStart.getDate() + 6);
+    const inWeek = dates.filter(d => new Date(d) >= wStart && new Date(d) <= wEnd);
+    const totalCount = inWeek.length * 2;
+    const hits = inWeek.reduce((s,d) => s + (state.checkins[d].calsHit === "yes" ? 1:0) + (state.checkins[d].proteinHit === "yes" ? 1:0), 0);
+    adherenceLabels.push("W"+w);
+    adherenceData.push(totalCount ? Math.round((hits/totalCount)*100) : null);
+  }
+  chartRefs.adherence = new Chart($("#chartAdherence"), {
+    type: "bar",
+    data: { labels: adherenceLabels, datasets: [{ label: "% hits", data: adherenceData, backgroundColor: "#2fb37a" }] },
+    options: chartOpts({ scales: { y: { min: 0, max: 100 } } })
+  });
+}
+
+// ============================================================
+//  Reviews
+// ============================================================
+function computeReview(weekN) {
+  if (!state.setup?.startDate) return null;
+  const start = new Date(state.setup.startDate);
+  const fortnightStart = new Date(start); fortnightStart.setDate(start.getDate() + (weekN - 2) * 7);
+  const fortnightEnd = new Date(start); fortnightEnd.setDate(start.getDate() + weekN * 7 - 1);
+  const today = new Date(todayISO());
+  if (today < fortnightEnd) return { weekN, ready: false, fortnightEnd };
+
+  const dates = checkinDates().filter(d => {
+    const dt = new Date(d);
+    return dt >= fortnightStart && dt <= fortnightEnd;
+  });
+  const ci = dates.map(d => state.checkins[d]);
+  if (!ci.length) return { weekN, ready: true, empty: true };
+
+  // Weight trend (compare 7d avg at start vs end of fortnight)
+  const firstWeekDates = dates.filter(d => isoDaysBetween(fortnightStart.toISOString().slice(0,10), d) <= 6);
+  const lastWeekDates = dates.filter(d => isoDaysBetween(fortnightStart.toISOString().slice(0,10), d) >= 7);
+  const startAvg = avg(firstWeekDates.map(d => state.checkins[d].weight));
+  const endAvg = avg(lastWeekDates.map(d => state.checkins[d].weight));
+  const weightChange = (startAvg !== null && endAvg !== null) ? endAvg - startAvg : null;
+  const weeklyRate = weightChange !== null ? weightChange / 2 : null;
+
+  // Adherence
+  const total = ci.length * 2;
+  const hits = ci.reduce((s,d) => s + (d.calsHit === "yes" ? 1:0) + (d.proteinHit === "yes" ? 1:0), 0);
+  const adherence = total ? Math.round((hits/total)*100) : null;
+
+  // Wellbeing
+  const sleepAvg = avg(ci.map(d => d.sleep));
+  const energyAvg = avg(ci.map(d => d.energy));
+  const moodAvg = avg(ci.map(d => d.mood));
+  const hungerAvg = avg(ci.map(d => d.hunger));
+  const hungerHighDays = ci.filter(d => d.hunger !== null && d.hunger >= 7).length;
+
+  // Strength delta
+  const strengthDeltas = [];
+  ["A","B"].forEach(s => EXERCISES[s].forEach(ex => {
+    const wks = [weekN - 1, weekN];
+    const tops = wks.map(w => {
+      const wk = state.workouts[`w${w}-${s}`];
+      if (!wk) return null;
+      const exData = wk.exercises.find(e => e.name === ex.name);
+      if (!exData) return null;
+      return Math.max(...exData.sets.map(st => st.weight || 0));
+    });
+    if (tops[0] && tops[1]) strengthDeltas.push({ name: ex.name, change: tops[1] - tops[0] });
+  }));
+
+  // Running
+  const runs = ci.filter(d => /run|interval|tempo/i.test(d.training || "")).length;
+  const km = ci.map(d => parseRunKm(d.notes)).filter(Boolean).reduce((s,v) => s+v, 0);
+
+  // Traffic light + suggestion
+  let light = "green", suggestion = "Hold the plan. Consistency is doing its job.";
+  if (weeklyRate !== null && weeklyRate < -0.75 && (energyAvg !== null && energyAvg < 6)) {
+    light = "amber";
+    suggestion = "Loss is faster than ideal and energy is dipping. Add 100–150 kcal (mostly carbs) for the next 2 weeks.";
+  } else if (Math.abs(weeklyRate ?? 0) < 0.1 && adherence !== null && adherence >= 80) {
+    light = "amber";
+    suggestion = "Weight is flat with strong adherence. Pick ONE: reduce 100 kcal, OR add 1,500–2,000 daily steps.";
+  } else if (hungerHighDays >= 5) {
+    light = "amber";
+    suggestion = "Hunger is high. Add 10–15g protein and an extra serve of fibre. If still high after 1 week, add 100 kcal.";
+  }
+  if (sleepAvg !== null && sleepAvg < 5.5) {
+    light = "red";
+    suggestion = "Sleep is the priority. Cut intervals to 1 hard session next week, keep cals at maintenance, prioritise rest.";
+  }
+  if (energyAvg !== null && energyAvg < 4) {
+    light = "red";
+    suggestion = "Energy is very low. Take a recovery week: easy runs only, lighter weights, eat at maintenance.";
+  }
+
+  return {
+    weekN, ready: true, empty: false,
+    weightChange, weeklyRate, startAvg, endAvg,
+    adherence, sleepAvg, energyAvg, moodAvg, hungerAvg, hungerHighDays,
+    strengthDeltas, runs, km,
+    light, suggestion
+  };
+}
+function renderReviews() {
+  const out = [];
+  [2,4,6,8,10,12].forEach(w => {
+    const r = computeReview(w);
+    if (!r) {
+      out.push(`<div class="week-card"><h4>Weeks ${w-1}–${w} review</h4><div class="small">Set your start date first.</div></div>`);
+      return;
+    }
+    if (!r.ready) {
+      out.push(`<div class="week-card"><h4>Weeks ${w-1}–${w} review</h4><div class="small">Available after ${r.fortnightEnd.toLocaleDateString()}.</div></div>`);
+      return;
+    }
+    if (r.empty) {
+      out.push(`<div class="week-card"><h4>Weeks ${w-1}–${w} review</h4><div class="small">No check-ins logged in this period.</div></div>`);
+      return;
+    }
+    out.push(`
+      <div class="week-card">
+        <h4>Weeks ${w-1}–${w} review <span class="traffic ${r.light}" style="margin-left:6px;">${r.light.toUpperCase()}</span></h4>
+        <div class="review-row"><span>Weight trend</span><span>${r.weightChange !== null ? (r.weightChange>=0?"+":"") + r.weightChange.toFixed(2) + " kg (" + (r.weeklyRate>=0?"+":"") + r.weeklyRate.toFixed(2) + "/wk)" : "—"}</span></div>
+        <div class="review-row"><span>Cal + protein adherence</span><span>${r.adherence !== null ? r.adherence+"%" : "—"}</span></div>
+        <div class="review-row"><span>Avg sleep / energy / mood</span><span>${fmtNum(r.sleepAvg)} · ${fmtNum(r.energyAvg)} · ${fmtNum(r.moodAvg)}</span></div>
+        <div class="review-row"><span>Hunger ≥7 days</span><span>${r.hungerHighDays}</span></div>
+        <div class="review-row"><span>Runs this fortnight</span><span>${r.runs}${r.km ? " · " + r.km.toFixed(1) + " km" : ""}</span></div>
+        <div class="review-row"><span>Strength changes</span><span>${r.strengthDeltas.length ? r.strengthDeltas.map(d => `${d.name}: ${d.change>=0?"+":""}${d.change.toFixed(1)}kg`).join(" · ") : "—"}</span></div>
+        <div class="motivation" style="margin-top:8px;"><strong>Suggested adjustment:</strong> ${r.suggestion}</div>
+      </div>`);
+  });
+  $("#reviewList").innerHTML = out.join("");
+}
+
+// ============================================================
+//  Export / reset / print
+// ============================================================
+$("#exportCSV").addEventListener("click", () => {
+  // 1) Check-ins
+  const ciHeaders = ["date","weight","steps","training","sleep","energy","mood","hunger","confidence","motivation","calsHit","proteinHit","win","notes"];
+  let csv = "# Daily check-ins\n" + ciHeaders.join(",") + "\n";
+  checkinDates().forEach(d => {
+    const c = state.checkins[d];
+    csv += [d, ...ciHeaders.slice(1).map(k => csvCell(c[k]))].join(",") + "\n";
+  });
+  // 2) Workouts
+  csv += "\n# Workouts\nweek,session,exercise,set,target,weight,reps,rpe,notes\n";
+  Object.keys(state.workouts).forEach(k => {
+    const [w, s] = k.replace("w","").split("-");
+    state.workouts[k].exercises.forEach(ex => {
+      ex.sets.forEach((set, i) => {
+        csv += [w, s, csvCell(ex.name), i+1, csvCell(set.targetReps), set.weight ?? "", set.reps ?? "", set.rpe ?? "", csvCell(ex.notes)].join(",") + "\n";
+      });
+    });
+  });
+  // 3) Macros snapshot
+  csv += "\n# Current macros\nkcal,p,c,f,steps,updated\n";
+  csv += [state.macros.kcal, state.macros.p, state.macros.c, state.macros.f, state.macros.steps, state.macros.updated || ""].join(",") + "\n";
+
+  const blob = new Blob([csv], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = `programme-export-${todayISO()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  URL.revokeObjectURL(url);
+});
+function csvCell(v) {
+  if (v === null || v === undefined) return "";
+  const s = String(v).replace(/"/g, '""');
+  return /[",\n]/.test(s) ? `"${s}"` : s;
+}
+$("#printPDF").addEventListener("click", () => window.print());
+$("#resetData").addEventListener("click", () => {
+  if (!confirm("Reset everything? This wipes all check-ins, workouts, and settings. Export first if you want a backup.")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  location.reload();
+});
+
+// ============================================================
+//  Boot
+// ============================================================
+function renderAll() {
+  $("#ciDate").value = $("#ciDate").value || todayISO();
+  loadCheckin($("#ciDate").value);
+  fillSetupForm();
+  renderMacros();
+  renderWeekList();
+  buildWorkoutSelect();
+  renderWorkoutForm();
+  renderDashboard();
+  renderReviews();
+}
+renderAll();
+showSetupIfNeeded();
+</script>
+</body>
+</html>
